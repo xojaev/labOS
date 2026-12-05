@@ -22,7 +22,7 @@ static int tsulab_open(struct inode *inode, struct file *file)
     return single_open(file, tsulab_show, NULL);
 }
 
-/* Новые ядра (>= 5.6) используют proc_ops, старые — file_operations */
+
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
 static const struct proc_ops tsulab_fops = {
     .proc_open    = tsulab_open,
